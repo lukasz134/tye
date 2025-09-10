@@ -1,0 +1,61 @@
+<script>
+  (function(){
+    const LOCKED_KEY = '88690'; // correct key
+    const openLock = () => document.getElementById('locked-overlay').style.display = 'flex';
+    const closeLock = () => {
+      document.getElementById('locked-overlay').style.display = 'none';
+      document.getElementById('key-input').value = '';
+      document.getElementById('key-msg').textContent = '';
+    }
+
+    // Add "Open next page" button in nav
+    const openBtn = document.createElement('a');
+    openBtn.href = 'javascript:void(0)';
+    openBtn.className = 'muted';
+    openBtn.textContent = 'Open next page';
+    openBtn.style.marginLeft = '14px';
+    openBtn.addEventListener('click', openLock);
+    const nav = document.querySelector('nav');
+    if(nav) nav.appendChild(openBtn);
+
+    document.getElementById('close-lock').addEventListener('click', closeLock);
+    document.getElementById('unlock-btn').addEventListener('click', function(){
+      const val = document.getElementById('key-input').value.trim();
+      const msg = document.getElementById('key-msg');
+      if(val === LOCKED_KEY){
+        msg.textContent = 'Key accepted — redirecting...';
+        setTimeout(()=>{ window.location.href = 'next.html'; }, 800);
+      } else {
+        msg.textContent = 'Incorrect key. Please try again.';
+      }
+    });
+
+    document.getElementById('key-input').addEventListener('keydown', function(e){
+      if(e.key==='Enter'){ document.getElementById('unlock-btn').click(); }
+    });
+  })();
+</script>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Secret Page</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      margin:0;
+      height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:#0f1724;
+      color:#7c3aed;
+      font-family: monospace;
+      font-size: 2rem;
+    }
+  </style>
+</head>
+<body>
+  V1RNUWASHERE
+</body>
+</html>
